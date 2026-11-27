@@ -9,18 +9,26 @@ public class CheckingAccount extends BankAccount {
 		
 		if (getBalance() < 0) {
 			withdrawal(OVERDRAFT_FEE);
-			System.out.println("Account overdrawn! A $30 overdraft fee has been assessed.");
-			System.out.printf("Account Balance: %.2f", getBalance());
+			System.out.printf("Account overdrawn! A $%.2f overdraft fee has been assessed.%n", OVERDRAFT_FEE);
+			System.out.printf("Account Balance: %.2f%n", getBalance());
 		}
 	}
 	public void displayAccount() {
 		accountSummary();
-		System.out.println("Interest Rate: " + interestRate);
+		System.out.println("Interest Rate: " + getFormattedRate());
 	}
 	public double getInterestRate() {
 		return interestRate;
 	}
+	
+	public String getFormattedRate() {
+		return String.format("%.2f%%", interestRate * 100);
+	}
+	
 	public void setInterestRate(double interestRate) {
-		this.interestRate = interestRate;
+	    if (interestRate < 0) {
+	        throw new IllegalArgumentException("Interest rate cannot be negative");
+	    }
+	    this.interestRate = interestRate;
 	}
 }
