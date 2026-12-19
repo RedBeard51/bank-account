@@ -1,11 +1,15 @@
 package bank_account;
 
+import java.text.NumberFormat;
+import java.util.Locale;
+
 public class BankAccount {
 
 	private String firstName;
 	private String lastName;
 	private int accountID;
 	private double balance;
+	private static final NumberFormat CURRENCY_FORMAT = NumberFormat.getCurrencyInstance(Locale.US);
 
 	public BankAccount() {
 		balance = 0;
@@ -28,12 +32,16 @@ public class BankAccount {
 	public double getBalance() {
 		return balance;
 	}
+	
+	public String getFormattedBalance() {
+		return CURRENCY_FORMAT.format(balance);
+	}
 
 	public void accountSummary() {
 		System.out.println("First Name: " + firstName);
 		System.out.println("Last Name: " + lastName);
 		System.out.println("Account ID: " + accountID);
-		System.out.printf("Account Balance: %.2f%n", balance);
+		System.out.println("Account Balance: " + getFormattedBalance());
 	}
 
 	public String getFirstName() {

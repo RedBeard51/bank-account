@@ -10,7 +10,9 @@ public class CheckingAccount extends BankAccount {
 		if (getBalance() < 0) {
 			withdrawal(OVERDRAFT_FEE);
 			System.out.printf("Account overdrawn! A $%.2f overdraft fee has been assessed.%n", OVERDRAFT_FEE);
-			System.out.printf("Account Balance: %.2f%n", getBalance());
+			System.out.println("Account Balance: " + getFormattedBalance());
+		} else {
+			System.out.printf("Withdrawal of $%.2f processed.%n", withdrawalAmount);
 		}
 	}
 
