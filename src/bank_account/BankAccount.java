@@ -1,5 +1,6 @@
 package bank_account;
 
+//Improved: imports for currency formatting
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -9,6 +10,7 @@ public class BankAccount {
 	private String lastName;
 	private int accountID;
 	private double balance;
+	// Improved: formats balances as US currency, such as -$40.00
 	private static final NumberFormat CURRENCY_FORMAT = NumberFormat.getCurrencyInstance(Locale.US);
 
 	public BankAccount() {
@@ -32,7 +34,7 @@ public class BankAccount {
 	public double getBalance() {
 		return balance;
 	}
-	
+	// Improved: returns the balance formatted as currency
 	public String getFormattedBalance() {
 		return CURRENCY_FORMAT.format(balance);
 	}
@@ -41,6 +43,7 @@ public class BankAccount {
 		System.out.println("First Name: " + firstName);
 		System.out.println("Last Name: " + lastName);
 		System.out.println("Account ID: " + accountID);
+		// Improved: balance now prints with a dollar sign
 		System.out.println("Account Balance: " + getFormattedBalance());
 	}
 
