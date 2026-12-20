@@ -1,6 +1,6 @@
 package bank_account;
 
-//Improved: imports for currency formatting
+// Improved: imports for currency formatting
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -34,6 +34,7 @@ public class BankAccount {
 	public double getBalance() {
 		return balance;
 	}
+	
 	// Improved: returns the balance formatted as currency
 	public String getFormattedBalance() {
 		return CURRENCY_FORMAT.format(balance);
